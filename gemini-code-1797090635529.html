@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luyện Nghe Chép Chính Tả - Cắt Audio</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 850px; margin: 30px auto; padding: 0 16px; background: #f8fafc; color: #1e293b; }
+    h1, h2 { color: #0f172a; }
+    .card { background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 20px; }
+    .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+    textarea, input[type="text"], input[type="number"] { padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 15px; }
+    textarea { width: 100%; box-sizing: border-box; min-height: 110px; }
+    button { background: #2563eb; color: #fff; border: none; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 500; }
+    button:hover { background: #1d4ed8; }
+    button.secondary { background: #e2e8f0; color: #1e293b; }
+    button.secondary:hover { background: #cbd5e1; }
+    button.success { background: #16a34a; }
+    button.success:hover { background: #15803d; }
+    audio { width: 100%; margin: 10px 0; }
+    .sentence-item { border: 1px solid #e2e8f0; padding: 12px; border-radius: 8px; margin-bottom: 10px; background: #f8fafc; }
+    .sentence-text { font-weight: 600; margin-bottom: 8px; }
+    .time-input { width: 75px; }
+    .hidden { display: none; }
+    .result-box { margin-top: 12px; padding: 12px; border-radius: 8px; background: #f1f5f9; font-size: 16px; line-height: 1.6; }
+    .word-ok { color: #15803d; font-weight: 600; }
+    .word-err { color: #dc2626; text-decoration: underline wavy #dc2626; font-weight: 600; }
+    .hint { font-size: 13px; color: #64748b; }
+  </style>
+</head>
+<body>
+  <h1>Luyện Nghe Chép Chính Tả</h1>
+
+  <!-- BƯỚC 1: IMPORT AUDIO & SCRIPT -->
+  <div id="setupSection">
+    <div class="card">
+      <h2>1. Import Audio dài & Script</h2>
+      <div class="row">
+        <label><strong>Chọn file Audio (.mp3, .wav...):</strong></label>
+        <input type="file" id="audioFile" accept="audio/*" />
+      </div>
+      <audio id="mainAudio" controls></audio>
+      <div class="hint">Thời gian hiện tại của Audio: <strong id="currentTimeDisplay">0.0</strong> giây</div>
+
+      <hr style="margin: 18px 0; border: none; border-top: 1px solid #e2e8f0;" />
+
+      <div class="row">
+        <label><strong>Nhập Script (mỗi câu 1 dòng) hoặc chọn file .txt:</strong></label>
+        <input type="file" id="scriptFile" accept=".txt" />
+      </div>
+      <textarea id="scriptInput" placeholder="Dán đoạn script vào đây, mỗi câu xuống 1 dòng..."></textarea>
+      <div style="margin-top: 10px;">
+        <button id="splitBtn">Tách thành từng câu để cắt Audio</button>
+      </div>
+    </div>
+
+    <!-- BƯỚC 2: CẮT ĐOẠN CHO TỪNG CÂU -->
+    <div class="card hidden" id="cutSection">
+      <div class="row" style="justify-content: space-between;">
+        <h2 style="margin: 0;">2. Chọn đoạn cắt cho từng câu</h2>
+        <button class="success" id="startPracticeBtn">Bắt đầu luyện gõ →</button>
+      </div>
+      <p class="hint">Mẹo: Bấm phát thanh Audio ở trên, nghe tới chỗ bắt đầu câu nào thì bấm <strong>"Lấy điểm đầu"</strong>, hết câu thì bấm <strong>"Lấy điểm cuối"</strong>.</p>
+      <div id="sentenceList"></div>
+    </div>
+  </div>
+
+  <!-- BƯỚC 3: LUYỆN GÕ -->
+  <div id="practiceSection" class="card hidden">
+    <div class="row" style="justify-content: space-between;">
+      <h2 id="progressTitle" style="margin: 0;">Câu 1 / 1</h2>
+      <button class="secondary" id="backToSetupBtn">← Quay lại sửa đoạn cắt</button>
+    </div>
+
+    <div class="row" style="margin-top: 14px;">
+      <button id="replayBtn">🔊 Nghe lại đoạn này (Phím Tab)</button>
+      <button class="secondary" id="toggleAnswerBtn">Hiện / Ẩn đáp án</button>
+    </div>
+
+    <input type="text" id="typingInput" style="width: 100%; box-sizing: border-box; font-size: 17px; padding: 12px;" placeholder="Nghe và gõ lại câu tại đây..." autocomplete="off" />
+
+    <div class="row" style="margin-top: 12px;">
+      <button class="success" id="checkBtn">Kiểm tra (Enter)</button>
+      <button class="secondary" id="prevBtn">← Câu trước</button>
+      <button id="nextBtn">Câu tiếp theo →</button>
+    </div>
+
+    <div id="resultBox" class="result-box hidden"></div>
+    <div id="answerBox" class="result-box hidden"></div>
+  </div>
+
+  <script>
+    const audioFile = document.getElementById('audioFile');
+    const mainAudio = document.getElementById('mainAudio');
+    const currentTimeDisplay = document.getElementById('currentTimeDisplay');
+    const scriptFile = document.getElementById('scriptFile');
+    const scriptInput = document.getElementById('scriptInput');
+    const splitBtn = document.getElementById('splitBtn');
+    const cutSection = document.getElementById('cutSection');
+    const sentenceList = document.getElementById('sentenceList');
+    const setupSection = document.getElementById('setupSection');
+    const practiceSection = document.getElementById('practiceSection');
+    const startPracticeBtn = document.getElementById('startPracticeBtn');
+    const backToSetupBtn = document.getElementById('backToSetupBtn');
+
+    const progressTitle = document.getElementById('progressTitle');
+    const replayBtn = document.getElementById('replayBtn');
+    const toggleAnswerBtn = document.getElementById('toggleAnswerBtn');
+    const typingInput = document.getElementById('typingInput');
+    const checkBtn = document.getElementById('checkBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const resultBox = document.getElementById('resultBox');
+    const answerBox = document.getElementById('answerBox');
+
+    let sentences = []; // [{ text, start, end }]
+    let currentIndex = 0;
+    let activeStopHandler = null;
+
+    // 1. Load Audio cục bộ
+    audioFile.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      mainAudio.src = URL.createObjectURL(file);
+    });
+
+    // Hiển thị giây hiện tại liên tục
+    mainAudio.addEventListener('timeupdate', () => {
+      currentTimeDisplay.textContent = mainAudio.currentTime.toFixed(1);
+    });
+
+    // 2. Load file Script .txt nếu người dùng chọn
+    scriptFile.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => { scriptInput.value = ev.target.result; };
+      reader.readAsText(file);
+    });
+
+    // 3. Tách script thành từng câu
+    splitBtn.addEventListener('click', () => {
+      const lines = scriptInput.value
+        .split('\n')
+        .map(line => line.trim())
+        .filter(line => line.length > 0);
+
+      if (lines.length === 0) {
+        alert('Vui lòng nhập hoặc tải lên script trước!');
+        return;
+      }
+
+      sentences = lines.map((text, idx) => ({
+        text,
+        start: sentences[idx]?.start ?? 0,
+        end: sentences[idx]?.end ?? 0
+      }));
+
+      renderSentenceList();
+      cutSection.classList.remove('hidden');
+    });
+
+    function renderSentenceList() {
+      sentenceList.innerHTML = '';
+      sentences.forEach((item, idx) => {
+        const div = document.createElement('div');
+        div.className = 'sentence-item';
+        div.innerHTML = `
+          <div class="sentence-text">Câu ${idx + 1}: ${item.text}</div>
+          <div class="row">
+            <span>Đầu (giây):</span>
+            <input type="number" step="0.1" min="0" class="time-input" value="${item.start}" onchange="updateTime(${idx}, 'start', this.value)" id="start-${idx}" />
+            <button class="secondary" onclick="setCurrentTime(${idx}, 'start')">Lấy điểm đầu</button>
+
+            <span>Cuối (giây):</span>
+            <input type="number" step="0.1" min="0" class="time-input" value="${item.end}" onchange="updateTime(${idx}, 'end', this.value)" id="end-${idx}" />
+            <button class="secondary" onclick="setCurrentTime(${idx}, 'end')">Lấy điểm cuối</button>
+
+            <button onclick="playSegment(${idx})">▶ Nghe thử</button>
+          </div>
+        `;
+        sentenceList.appendChild(div);
+      });
+    }
+
+    window.updateTime = (idx, field, val) => {
+      sentences[idx][field] = parseFloat(val) || 0;
+    };
+
+    window.setCurrentTime = (idx, field) => {
+      const t = parseFloat(mainAudio.currentTime.toFixed(1));
+      sentences[idx][field] = t;
+      document.getElementById(`${field}-${idx}`).value = t;
+    };
+
+    window.playSegment = (idx) => {
+      if (!mainAudio.src) {
+        alert('Bạn chưa chọn file Audio!');
+        return;
+      }
+      const { start, end } = sentences[idx];
+      if (activeStopHandler) {
+        mainAudio.removeEventListener('timeupdate', activeStopHandler);
+      }
+      mainAudio.currentTime = start;
+      mainAudio.play();
+
+      if (end > start) {
+        activeStopHandler = () => {
+          if (mainAudio.currentTime >= end) {
+            mainAudio.pause();
+            mainAudio.removeEventListener('timeupdate', activeStopHandler);
+          }
+        };
+        mainAudio.addEventListener('timeupdate', activeStopHandler);
+      }
+    };
+
+    // 4. Chuyển sang chế độ luyện gõ
+    startPracticeBtn.addEventListener('click', () => {
+      if (!mainAudio.src) {
+        alert('Vui lòng chọn file Audio trước khi luyện gõ!');
+        return;
+      }
+      if (sentences.length === 0) return;
+      currentIndex = 0;
+      setupSection.classList.add('hidden');
+      practiceSection.classList.remove('hidden');
+      loadPracticeSentence();
+    });
+
+    backToSetupBtn.addEventListener('click', () => {
+      mainAudio.pause();
+      practiceSection.classList.add('hidden');
+      setupSection.classList.remove('hidden');
+    });
+
+    function loadPracticeSentence() {
+      progressTitle.textContent = `Câu ${currentIndex + 1} / ${sentences.length}`;
+      typingInput.value = '';
+      resultBox.classList.add('hidden');
+      answerBox.classList.add('hidden');
+      answerBox.textContent = `Đáp án: ${sentences[currentIndex].text}`;
+      typingInput.focus();
+      playSegment(currentIndex);
+    }
+
+    replayBtn.addEventListener('click', () => playSegment(currentIndex));
+    toggleAnswerBtn.addEventListener('click', () => answerBox.classList.toggle('hidden'));
+
+    function checkAnswer() {
+      const userWords = typingInput.value.trim().split(/\s+/).filter(Boolean);
+      const targetWords = sentences[currentIndex].text.trim().split(/\s+/);
+
+      const clean = (w) => w.toLowerCase().replace(/[.,!?;:"'()]/g, '');
+      const html = targetWords.map((word, i) => {
+        const typed = userWords[i] || '';
+        const isMatch = clean(typed) === clean(word);
+        return isMatch
+          ? `<span class="word-ok">${word}</span>`
+          : `<span class="word-err">${typed || '___'}</span>`;
+      }).join(' ');
+
+      resultBox.innerHTML = `<strong>Kết quả:</strong> ${html}`;
+      resultBox.classList.remove('hidden');
+    }
+
+    checkBtn.addEventListener('click', checkAnswer);
+    prevBtn.addEventListener('click', () => {
+      if (currentIndex > 0) { currentIndex--; loadPracticeSentence(); }
+    });
+    nextBtn.addEventListener('click', () => {
+      if (currentIndex < sentences.length - 1) { currentIndex++; loadPracticeSentence(); }
+    });
+
+    // Phím tắt: Tab để nghe lại, Enter để kiểm tra
+    typingInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        playSegment(currentIndex);
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        checkAnswer();
+      }
+    });
+  </script>
+</body>
+</html>
