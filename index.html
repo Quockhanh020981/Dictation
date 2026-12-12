@@ -1,0 +1,2321 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IELTS Dictation Pro — Luyện Nghe Chép Chính Tả</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --success: #16a34a;
+      --success-soft: #dcfce7;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --warning: #d97706;
+      --warning-soft: #fef3c7;
+      --purple: #7c3aed;
+      --purple-soft: #f3e8ff;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #273449;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --success: #22c55e;
+      --success-soft: rgba(34, 197, 94, 0.16);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.16);
+      --warning: #fbbf24;
+      --warning-soft: rgba(251, 191, 36, 0.16);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.18);
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .brand h1 { font-size: 18px; font-weight: 800; letter-spacing: -0.3px; }
+    .brand span { font-size: 12px; color: var(--text-muted); display: block; margin-top: -2px; }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .streak-pill {
+      background: var(--warning-soft);
+      color: var(--warning);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Buttons */
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .btn:hover:not(:disabled) { background: var(--surface-2); transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.48; cursor: not-allowed; transform: none; }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); border-color: var(--primary-hover); }
+    .btn-success {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+    .btn-success:hover:not(:disabled) { filter: brightness(0.95); }
+    .btn-danger-soft {
+      background: var(--danger-soft);
+      border-color: transparent;
+      color: var(--danger);
+    }
+    .btn-purple-soft {
+      background: var(--purple-soft);
+      border-color: transparent;
+      color: var(--purple);
+    }
+    .btn-sm { padding: 5px 10px; font-size: 12.5px; border-radius: 8px; }
+    .btn-icon { padding: 8px 10px; }
+
+    /* Layout */
+    main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 24px 18px 60px;
+    }
+
+    /* Library View */
+    .library-hero {
+      background: linear-gradient(135deg, #1d4ed8, #6d28d9);
+      color: #fff;
+      border-radius: 18px;
+      padding: 24px 26px;
+      margin-bottom: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .library-hero h2 { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
+    .library-hero p { font-size: 14px; opacity: 0.92; max-width: 600px; }
+
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .filter-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filter-tab {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .filter-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .lesson-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .lesson-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.15s, border-color 0.15s;
+      position: relative;
+    }
+    .lesson-card:hover { transform: translateY(-2px); border-color: var(--primary); }
+    .lesson-badges { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .badge-part { background: var(--primary-soft); color: var(--primary); }
+    .badge-band { background: var(--purple-soft); color: var(--purple); }
+    .badge-custom { background: var(--warning-soft); color: var(--warning); }
+    .lesson-card h3 { font-size: 16px; font-weight: 700; line-height: 1.35; }
+    .lesson-meta { font-size: 13px; color: var(--text-muted); }
+
+    .progress-wrap { display: flex; flex-direction: column; gap: 5px; margin-top: auto; }
+    .progress-top { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-muted); font-weight: 600; }
+    .progress-bar {
+      height: 7px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--success));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+    .card-actions { display: flex; gap: 8px; margin-top: 4px; }
+    .card-actions .btn-primary { flex: 1; }
+
+    /* Practice View */
+    .practice-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .practice-title-wrap { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .practice-title-wrap h2 { font-size: 19px; font-weight: 800; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    /* Sentence Navigator */
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sentence-dots {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .s-dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: 0.15s;
+    }
+    .s-dot.active { border-color: var(--primary); background: var(--primary); color: #fff; }
+    .s-dot.done { background: var(--success-soft); border-color: var(--success); color: var(--success); }
+    .s-dot.done.active { background: var(--success); color: #fff; }
+
+    /* Audio Controls */
+    .audio-panel {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .audio-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .play-btn {
+      padding: 10px 20px;
+      font-size: 14.5px;
+      border-radius: 12px;
+      min-width: 145px;
+    }
+    .play-btn.playing {
+      background: var(--danger);
+      border-color: var(--danger);
+    }
+    .select-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    select {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Listen Counter Gate */
+    .listen-gate {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .listen-gate.unlocked {
+      background: var(--success-soft);
+      border-color: var(--success);
+    }
+    .listen-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .listen-gate.unlocked .listen-info { color: var(--success); }
+    .listen-sub {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+    .listen-gate.unlocked .listen-sub { color: var(--success); opacity: 0.9; }
+    .listen-progress-track {
+      width: 160px;
+      height: 8px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .listen-progress-fill {
+      height: 100%;
+      background: var(--warning);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .listen-gate.unlocked .listen-progress-fill { background: var(--success); }
+
+    /* Skip words / Pre-filled Structure Bar */
+    .skip-bar {
+      background: var(--purple-soft);
+      border: 1px dashed var(--purple);
+      border-radius: 11px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .skip-bar-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--purple);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .skip-structure {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      font-size: 14px;
+    }
+    .skip-pill {
+      background: var(--surface);
+      color: var(--purple);
+      border: 1px solid var(--purple);
+      padding: 2px 9px;
+      border-radius: 7px;
+      font-weight: 700;
+    }
+    .blank-slot {
+      color: var(--text-muted);
+      font-family: monospace;
+      font-size: 14px;
+      letter-spacing: 1px;
+      padding: 2px 4px;
+      background: rgba(148, 163, 184, 0.14);
+      border-radius: 5px;
+    }
+
+    /* Input Area */
+    .dictation-input {
+      width: 100%;
+      min-height: 92px;
+      padding: 14px 16px;
+      font-size: 16.5px;
+      line-height: 1.5;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .dictation-input:focus { border-color: var(--primary); }
+    .dictation-input.correct-all { border-color: var(--success); background: var(--success-soft); }
+
+    .action-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+    .action-left, .action-right { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+    .shortcuts-hint {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    kbd {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 1px 6px;
+      font-family: monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Feedback Area */
+    .feedback-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .feedback-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .word-tokens {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      font-size: 16px;
+      line-height: 1.8;
+    }
+    .tok {
+      padding: 2px 8px;
+      border-radius: 7px;
+      font-weight: 600;
+    }
+    .tok-correct { background: var(--success-soft); color: var(--success); }
+    .tok-skip {
+      background: var(--purple-soft);
+      color: var(--purple);
+      border: 1px dashed var(--purple);
+      font-size: 14.5px;
+    }
+    .tok-wrong {
+      background: var(--danger-soft);
+      color: var(--danger);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .tok-wrong del { opacity: 0.75; font-weight: 500; }
+    .tok-hint-mask {
+      font-family: monospace;
+      font-size: 14px;
+      background: rgba(220, 38, 38, 0.12);
+      padding: 0 5px;
+      border-radius: 4px;
+    }
+    .tok-missing {
+      background: var(--warning-soft);
+      color: var(--warning);
+      font-family: monospace;
+      font-size: 14.5px;
+    }
+    .tok-extra {
+      background: var(--danger-soft);
+      color: var(--danger);
+      text-decoration: line-through;
+      opacity: 0.75;
+    }
+
+    /* Answer & Vocabulary Panel */
+    .answer-panel {
+      margin-top: 16px;
+      border-radius: 12px;
+      border: 1px solid var(--success);
+      background: var(--surface);
+      padding: 16px;
+    }
+    .answer-panel h4 {
+      font-size: 14px;
+      color: var(--success);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .clickable-sentence {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+    .speak-word {
+      padding: 3px 7px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      transition: 0.12s;
+      border: 1px solid transparent;
+    }
+    .speak-word:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .speak-word.is-skip-ans {
+      background: var(--purple-soft);
+      color: var(--purple);
+    }
+    .translation-box {
+      font-size: 14px;
+      color: var(--text-muted);
+      padding: 10px 12px;
+      background: var(--surface-2);
+      border-radius: 9px;
+      margin-bottom: 12px;
+    }
+    .vocab-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 8px;
+    }
+    .vocab-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 11px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .vocab-item:hover { border-color: var(--primary); }
+    .vocab-word { font-weight: 700; color: var(--primary); }
+    .vocab-meaning { color: var(--text-muted); display: block; margin-top: 2px; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(3px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 780px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .modal-header h3 { font-size: 17px; font-weight: 800; }
+    .modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .modal-footer {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
+    .field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--text-muted);
+    }
+    .field input, .field textarea, .field select {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+    .field input:focus, .field textarea:focus { border-color: var(--primary); }
+
+    /* Interactive Skip-Word Picker */
+    .picker-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      align-items: center;
+    }
+    .custom-skip-row {
+      display: flex;
+      gap: 8px;
+      width: 100%;
+      margin-top: 6px;
+    }
+    .custom-skip-row input {
+      flex: 1;
+      padding: 7px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+    }
+    .sentence-picker-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 300px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .sp-row {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .sp-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 7px;
+    }
+    .sp-words { display: flex; flex-wrap: wrap; gap: 6px; }
+    .word-chip {
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.12s;
+      user-select: none;
+    }
+    .word-chip:hover { border-color: var(--purple); }
+    .word-chip.selected {
+      background: var(--purple);
+      border-color: var(--purple);
+      color: #fff;
+    }
+
+    /* Toast */
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .toast {
+      background: #0f172a;
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      animation: slideIn 0.2s ease;
+    }
+    .toast.success { background: #15803d; }
+    .toast.warning { background: #b45309; }
+    @keyframes slideIn {
+      from { transform: translateY(12px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand" onclick="showLibrary()">
+      <div class="brand-logo">ID</div>
+      <div>
+        <h1>IELTS Dictation Pro</h1>
+        <span>Luyện nghe chép chính tả chuẩn IELTS</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <div class="streak-pill" id="streakDisplay">🔥 0 ngày liên tiếp</div>
+      <button class="btn btn-primary" onclick="openImportModal()">➕ Import Script</button>
+      <button class="btn btn-icon" id="themeBtn" onclick="toggleTheme()" title="Chế độ Sáng / Tối">🌙</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- LIBRARY VIEW -->
+    <section id="libraryView">
+      <div class="library-hero">
+        <div>
+          <h2>Thư viện bài nghe IELTS Dictation</h2>
+          <p>Nghe kỹ từng câu, gõ chính xác từng từ. Gợi ý &amp; đáp án sẽ tự động mở khóa sau khi bạn nghe đủ <b>10 lần</b> để rèn phản xạ nghe thực thụ.</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn" style="background:#fff; color:#1d4ed8; border:none;" onclick="openImportModal()">✨ Tự tạo bài &amp; Chọn từ hiện sẵn</button>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-tabs" id="filterTabs">
+          <button class="filter-tab active" data-part="ALL" onclick="setFilter('ALL')">Tất cả</button>
+          <button class="filter-tab" data-part="Part 1" onclick="setFilter('Part 1')">Part 1</button>
+          <button class="filter-tab" data-part="Part 2" onclick="setFilter('Part 2')">Part 2</button>
+          <button class="filter-tab" data-part="Part 3" onclick="setFilter('Part 3')">Part 3</button>
+          <button class="filter-tab" data-part="Part 4" onclick="setFilter('Part 4')">Part 4</button>
+          <button class="filter-tab" data-part="Custom" onclick="setFilter('Custom')">Bài tự tạo</button>
+        </div>
+        <div style="font-size:13px; color:var(--text-muted);" id="overallStats"></div>
+      </div>
+
+      <div class="lesson-grid" id="lessonGrid"></div>
+    </section>
+
+    <!-- PRACTICE VIEW -->
+    <section id="practiceView" class="hidden">
+      <div class="practice-header">
+        <div class="practice-title-wrap">
+          <button class="btn btn-sm" onclick="showLibrary()">← Thư viện</button>
+          <h2 id="practiceTitle">Tên bài nghe</h2>
+          <span class="badge badge-part" id="practicePart">Part 1</span>
+          <span class="badge badge-band" id="practiceBand">Band 6.0</span>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-sm" onclick="resetCurrentLesson()">↺ Làm lại bài này</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="nav-bar">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <button class="btn btn-sm" id="prevBtn" onclick="goSentence(-1)">◀ Trước</button>
+            <span style="font-weight:700; font-size:14px;" id="sentenceCounter">Câu 1 / 5</span>
+            <button class="btn btn-sm" id="nextBtn" onclick="goSentence(1)">Sau ▶</button>
+          </div>
+          <div class="sentence-dots" id="sentenceDots"></div>
+        </div>
+
+        <!-- Audio Controls -->
+        <div class="audio-panel">
+          <div class="audio-main">
+            <button class="btn btn-primary play-btn" id="playBtn" onclick="togglePlay(false)">▶ Nghe câu (Ctrl)</button>
+            <button class="btn" id="slowBtn" onclick="togglePlay(true)">🐢 Nghe chậm 0.75x</button>
+
+            <div class="select-group">
+              <label for="accentSelect">Giọng:</label>
+              <select id="accentSelect" onchange="saveSettings()">
+                <option value="en-GB">🇬🇧 Anh - Anh (UK)</option>
+                <option value="en-US">🇺🇸 Anh - Mỹ (US)</option>
+                <option value="en-AU">🇦🇺 Anh - Úc (AU)</option>
+              </select>
+            </div>
+
+            <div class="select-group">
+              <label for="rateSelect">Tốc độ:</label>
+              <select id="rateSelect" onchange="saveSettings()">
+                <option value="0.7">0.7x</option>
+                <option value="0.85">0.85x</option>
+                <option value="1" selected>1.0x (Chuẩn)</option>
+                <option value="1.15">1.15x</option>
+                <option value="1.25">1.25x</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 10-Listen Gate -->
+          <div class="listen-gate" id="listenGate">
+            <div>
+              <div class="listen-info" id="listenCountText">🎧 Đã nghe: 0 / 10 lần</div>
+              <div class="listen-sub" id="listenSubText">Nghe hết câu đủ 10 lần để mở khóa Gợi ý từ &amp; Đáp án.</div>
+            </div>
+            <div class="listen-progress-track">
+              <div class="listen-progress-fill" id="listenProgressFill" style="width:0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pre-filled / Skip Words Bar -->
+        <div class="skip-bar hidden" id="skipBar">
+          <div class="skip-bar-title">
+            <span>📌 Cấu trúc câu / Từ hiện sẵn (không cần nghe chép)</span>
+            <span style="font-weight:500; opacity:0.85;">Bỏ qua vẫn đạt 100% — gõ vào cũng không bị trừ điểm</span>
+          </div>
+          <div class="skip-structure" id="skipStructure"></div>
+        </div>
+
+        <!-- Dictation Input -->
+        <textarea
+          id="dictationInput"
+          class="dictation-input"
+          placeholder="Nghe audio và gõ lại những gì bạn nghe được tại đây..."
+          spellcheck="false"
+          autocomplete="off"
+        ></textarea>
+
+        <div class="action-row">
+          <div class="action-left">
+            <button class="btn btn-primary" id="checkBtn" onclick="checkAnswer()">✔ Kiểm tra (Enter)</button>
+            <button class="btn btn-success hidden" id="nextSentenceMainBtn" onclick="goSentence(1)">Sang câu tiếp theo →</button>
+          </div>
+          <div class="action-right">
+            <button class="btn" id="hintBtn" onclick="giveHint()" disabled>💡 Gợi ý từ (Tab)</button>
+            <button class="btn" id="revealBtn" onclick="revealAnswer()" disabled>👁 Hiện đáp án</button>
+          </div>
+        </div>
+
+        <div class="shortcuts-hint">
+          <span><kbd>Ctrl</kbd> Nghe lại</span>
+          <span><kbd>Enter</kbd> Kiểm tra / Câu tiếp</span>
+          <span><kbd>Tab</kbd> Gợi ý từ tiếp theo (mở khi ≥ 10 lần nghe)</span>
+        </div>
+
+        <!-- Feedback Box -->
+        <div class="feedback-box hidden" id="feedbackBox">
+          <div class="feedback-header">
+            <span id="feedbackSummary">Kết quả kiểm tra</span>
+            <span id="feedbackHintNote" style="font-size:12px; font-weight:500; color:var(--text-muted);"></span>
+          </div>
+          <div class="word-tokens" id="wordTokens"></div>
+        </div>
+
+        <!-- Answer & Vocab Panel -->
+        <div class="answer-panel hidden" id="answerPanel">
+          <h4>
+            <span>✅ Đáp án chuẩn (bấm vào bất kỳ từ nào để nghe phát âm)</span>
+            <button class="btn btn-sm" onclick="speakFullSentence(false, false)">🔊 Nghe lại đáp án</button>
+          </h4>
+          <div class="clickable-sentence" id="clickableSentence"></div>
+          <div class="translation-box" id="translationBox"></div>
+          <div class="vocab-list" id="vocabList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- IMPORT SCRIPT MODAL -->
+  <div class="modal-backdrop" id="importModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>📥 Import Script &amp; Chọn từ hiện sẵn</h3>
+        <button class="btn btn-sm" onclick="closeImportModal()">✕ Đóng</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="field">
+            <label for="impTitle">Tên bài nghe *</label>
+            <input type="text" id="impTitle" placeholder="VD: Cam 18 Test 1 - Part 1 (Transport Survey)" />
+          </div>
+          <div class="field">
+            <label for="impPart">Phần (Part)</label>
+            <select id="impPart">
+              <option value="Part 1">Part 1</option>
+              <option value="Part 2">Part 2</option>
+              <option value="Part 3">Part 3</option>
+              <option value="Part 4">Part 4</option>
+              <option value="Custom" selected>Custom</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="impBand">Mục tiêu Band</label>
+            <input type="text" id="impBand" value="Band 6.5+" placeholder="VD: Band 6.5" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="impScript">Dán đoạn transcript tiếng Anh vào đây *</label>
+          <textarea id="impScript" rows="5" placeholder="VD: Uhm, hello! My name is Jonathan and I moved to Birmingham in 2024. Oh, well, the flight code is BA472."></textarea>
+        </div>
+
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="parseImportScript()">✂️ Tách câu &amp; Chọn từ hiện sẵn</button>
+          <span style="font-size:12.5px; color:var(--text-muted);">Hệ thống tự tách theo dấu chấm/hỏi/chấm than hoặc xuống dòng.</span>
+        </div>
+
+        <!-- Step 2: Word Picker -->
+        <div id="pickerSection" class="hidden">
+          <div style="font-size:13.5px; font-weight:700; margin-bottom:8px;">
+            🎯 Bấm vào các từ muốn <span style="color:var(--purple);">HIỆN SẴN</span> (học sinh không cần nghe chép):
+          </div>
+          <div class="picker-tools">
+            <button class="btn btn-sm btn-purple-soft" onclick="autoSelectFillers()">💬 Chọn từ đệm (uhm, oh, well...)</button>
+            <button class="btn btn-sm btn-purple-soft" onclick="autoSelectProperNouns()">🏷️ Chọn tên riêng</button>
+            <button class="btn btn-sm btn-purple-soft" onclick="autoSelectNumbers()">🔢 Chọn số / mã</button>
+            <button class="btn btn-sm" onclick="clearAllSelectedSkip()">🧹 Bỏ chọn tất cả</button>
+            <div class="custom-skip-row">
+              <input type="text" id="customSkipInput" placeholder="Nhập thêm từ muốn hiện sẵn, cách nhau bằng dấu phẩy (VD: Birmingham, BA472, okay)" />
+              <button class="btn btn-sm btn-primary" onclick="applyCustomSkipWords()">Áp dụng</button>
+            </div>
+          </div>
+
+          <div style="font-size:12px; color:var(--text-muted); margin:8px 0;" id="pickerStats"></div>
+          <div class="sentence-picker-list" id="sentencePickerList"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <span style="font-size:12.5px; color:var(--text-muted);">Bài tự tạo được lưu tự động trên trình duyệt này.</span>
+        <div style="display:flex; gap:8px;">
+          <button class="btn" onclick="closeImportModal()">Hủy</button>
+          <button class="btn btn-success" id="saveImportBtn" onclick="saveImportedLesson()" disabled>💾 Lưu bài vào thư viện</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script>
+    // ===================== BUILT-IN IELTS LESSONS =====================
+    const BUILTIN_LESSONS = [
+      {
+        id: 'ielts-p1-hotel',
+        title: 'Hotel Room Reservation & Special Requests',
+        part: 'Part 1',
+        band: 'Band 5.5–6.0',
+        description: 'Hội thoại đặt phòng khách sạn, hỏi giá và yêu cầu đặc biệt — dạng kinh điển của Part 1.',
+        sentences: [
+          {
+            text: "Good morning, I'd like to book a double room for three nights starting this Friday.",
+            translation: "Chào buổi sáng, tôi muốn đặt một phòng đôi trong ba đêm bắt đầu từ thứ Sáu này.",
+            skipIndices: [],
+            vocab: [
+              { word: "book a double room", meaning: "đặt phòng đôi" },
+              { word: "starting this Friday", meaning: "bắt đầu từ thứ Sáu này" }
+            ]
+          },
+          {
+            text: "Oh, certainly, could you tell me whether breakfast is included in the standard rate?",
+            translation: "Ồ, tất nhiên rồi, bạn có thể cho tôi biết bữa sáng có bao gồm trong mức giá tiêu chuẩn không?",
+            skipIndices: [0],
+            vocab: [
+              { word: "included in", meaning: "được bao gồm trong" },
+              { word: "standard rate", meaning: "mức giá tiêu chuẩn" }
+            ]
+          },
+          {
+            text: "Yes, a full continental breakfast is served daily between seven and ten in the morning.",
+            translation: "Vâng, bữa sáng kiểu lục địa đầy đủ được phục vụ hàng ngày từ 7 đến 10 giờ sáng.",
+            skipIndices: [],
+            vocab: [
+              { word: "continental breakfast", meaning: "bữa sáng kiểu lục địa" },
+              { word: "served daily", meaning: "được phục vụ hàng ngày" }
+            ]
+          },
+          {
+            text: "Well, my surname is Henderson and I would prefer a quiet room overlooking the garden.",
+            translation: "À, họ của tôi là Henderson và tôi thích một căn phòng yên tĩnh nhìn ra khu vườn.",
+            skipIndices: [0, 4],
+            vocab: [
+              { word: "surname", meaning: "họ (tên)" },
+              { word: "overlooking the garden", meaning: "nhìn ra khu vườn" }
+            ]
+          },
+          {
+            text: "We will send a confirmation email with your reference number within ten minutes.",
+            translation: "Chúng tôi sẽ gửi email xác nhận kèm mã tham chiếu của bạn trong vòng mười phút.",
+            skipIndices: [],
+            vocab: [
+              { word: "confirmation email", meaning: "email xác nhận" },
+              { word: "reference number", meaning: "mã số tham chiếu / mã đặt chỗ" }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'ielts-p1-gym',
+        title: 'Sports Centre Membership Registration',
+        part: 'Part 1',
+        band: 'Band 6.0',
+        description: 'Đăng ký thẻ thành viên trung tâm thể thao, tìm hiểu giờ mở cửa và cơ sở vật chất.',
+        sentences: [
+          {
+            text: "Welcome to Riverside Sports Centre, how can I help you with your membership today?",
+            translation: "Chào mừng đến Trung tâm Thể thao Riverside, hôm nay tôi có thể giúp gì cho việc đăng ký thành viên của bạn?",
+            skipIndices: [2],
+            vocab: [
+              { word: "membership", meaning: "tư cách / thẻ thành viên" }
+            ]
+          },
+          {
+            text: "I recently moved to the neighborhood and I want to use the swimming pool regularly.",
+            translation: "Tôi mới chuyển đến khu vực này gần đây và muốn sử dụng bể bơi thường xuyên.",
+            skipIndices: [],
+            vocab: [
+              { word: "neighborhood", meaning: "khu dân cư / vùng lân cận" },
+              { word: "regularly", meaning: "thường xuyên" }
+            ]
+          },
+          {
+            text: "Our off-peak pass gives you unlimited access to the gym and pool before four o'clock.",
+            translation: "Thẻ ngoài giờ cao điểm cho phép bạn sử dụng không giới hạn phòng gym và bể bơi trước bốn giờ chiều.",
+            skipIndices: [],
+            vocab: [
+              { word: "off-peak pass", meaning: "thẻ giờ thấp điểm" },
+              { word: "unlimited access", meaning: "quyền sử dụng không giới hạn" }
+            ]
+          },
+          {
+            text: "Uhm, do I need to pay an additional fee for a personal fitness assessment?",
+            translation: "Ừm, tôi có cần trả thêm phí cho buổi đánh giá thể lực cá nhân không?",
+            skipIndices: [0],
+            vocab: [
+              { word: "additional fee", meaning: "phụ phí / phí bổ sung" },
+              { word: "fitness assessment", meaning: "đánh giá thể lực" }
+            ]
+          },
+          {
+            text: "Not at all, every new member receives a complimentary introductory session with a qualified trainer.",
+            translation: "Không hề, mỗi thành viên mới đều nhận được một buổi hướng dẫn miễn phí với huấn luyện viên có chuyên môn.",
+            skipIndices: [],
+            vocab: [
+              { word: "complimentary", meaning: "miễn phí (tặng kèm)" },
+              { word: "qualified trainer", meaning: "huấn luyện viên có bằng cấp" }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'ielts-p2-museum',
+        title: 'Guided Tour of the National Maritime Museum',
+        part: 'Part 2',
+        band: 'Band 6.5',
+        description: 'Độc thoại giới thiệu bảo tàng hàng hải, chỉ dẫn khu vực triển lãm và quy định tham quan.',
+        sentences: [
+          {
+            text: "Before we begin our tour, please make sure your mobile phones are switched to silent mode.",
+            translation: "Trước khi bắt đầu chuyến tham quan, xin vui lòng đảm bảo điện thoại của quý khách đã chuyển sang chế độ im lặng.",
+            skipIndices: [],
+            vocab: [
+              { word: "switched to silent mode", meaning: "chuyển sang chế độ im lặng" }
+            ]
+          },
+          {
+            text: "The main gallery on your left showcases rare navigational instruments dating back to the seventeenth century.",
+            translation: "Phòng trưng bày chính bên trái giới thiệu các dụng cụ hàng hải quý hiếm có niên đại từ thế kỷ 17.",
+            skipIndices: [],
+            vocab: [
+              { word: "showcases", meaning: "trưng bày, giới thiệu" },
+              { word: "navigational instruments", meaning: "dụng cụ hàng hải / định vị" }
+            ]
+          },
+          {
+            text: "Visitors are welcome to take photographs without flash in all permanent exhibition halls.",
+            translation: "Khách tham quan được tự do chụp ảnh không đèn flash tại tất cả các sảnh triển lãm cố định.",
+            skipIndices: [],
+            vocab: [
+              { word: "permanent exhibition", meaning: "triển lãm cố định / thường trực" }
+            ]
+          },
+          {
+            text: "If you walk past the gift shop, you will find a newly renovated cafe serving fresh pastries.",
+            translation: "Nếu bạn đi qua cửa hàng lưu niệm, bạn sẽ thấy một quán cà phê mới cải tạo phục vụ bánh ngọt tươi.",
+            skipIndices: [],
+            vocab: [
+              { word: "newly renovated", meaning: "mới được cải tạo / nâng cấp" }
+            ]
+          },
+          {
+            text: "Our interactive workshop for families will commence promptly at two thirty in the auditorium.",
+            translation: "Hội thảo tương tác dành cho gia đình sẽ bắt đầu đúng hai giờ ba mươi tại khán phòng.",
+            skipIndices: [],
+            vocab: [
+              { word: "commence promptly", meaning: "bắt đầu đúng giờ" },
+              { word: "auditorium", meaning: "khán phòng / giảng đường lớn" }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'ielts-p2-park',
+        title: 'Community Park Redevelopment Plan',
+        part: 'Part 2',
+        band: 'Band 6.5–7.0',
+        description: 'Bài thuyết trình về dự án cải tạo công viên cộng đồng với từ vựng chủ đề đô thị.',
+        sentences: [
+          {
+            text: "The local council has approved substantial funding to transform the abandoned industrial site into a green park.",
+            translation: "Hội đồng địa phương đã phê duyệt nguồn kinh phí lớn để biến khu công nghiệp bỏ hoang thành công viên xanh.",
+            skipIndices: [],
+            vocab: [
+              { word: "substantial funding", meaning: "nguồn kinh phí đáng kể" },
+              { word: "abandoned industrial site", meaning: "khu công nghiệp bị bỏ hoang" }
+            ]
+          },
+          {
+            text: "One major priority is to build dedicated cycling lanes that connect safely to nearby residential streets.",
+            translation: "Một ưu tiên lớn là xây dựng các làn đường dành riêng cho xe đạp kết nối an toàn với các khu phố lân cận.",
+            skipIndices: [],
+            vocab: [
+              { word: "dedicated cycling lanes", meaning: "làn đường dành riêng cho xe đạp" },
+              { word: "residential streets", meaning: "đường khu dân cư" }
+            ]
+          },
+          {
+            text: "In addition, native trees will be planted along the riverbank to prevent soil erosion and attract wildlife.",
+            translation: "Ngoài ra, cây bản địa sẽ được trồng dọc bờ sông để chống xói mòn đất và thu hút động vật hoang dã.",
+            skipIndices: [],
+            vocab: [
+              { word: "native trees", meaning: "cây bản địa" },
+              { word: "soil erosion", meaning: "xói mòn đất" }
+            ]
+          },
+          {
+            text: "Construction is scheduled to finish by late autumn, provided there are no severe weather delays.",
+            translation: "Việc thi công dự kiến hoàn thành vào cuối mùa thu, miễn là không có sự chậm trễ do thời tiết khắc nghiệt.",
+            skipIndices: [],
+            vocab: [
+              { word: "scheduled to finish", meaning: "dự kiến hoàn thành" },
+              { word: "provided", meaning: "miễn là / với điều kiện là" }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'ielts-p3-research',
+        title: 'Discussing a Dissertation on Urban Mobility',
+        part: 'Part 3',
+        band: 'Band 7.0–7.5',
+        description: 'Thảo luận học thuật giữa sinh viên và giảng viên về phương pháp nghiên cứu & cỡ mẫu.',
+        sentences: [
+          {
+            text: "Well, I found that commuters are far more concerned about reliability than about ticket prices.",
+            translation: "À, em nhận thấy người đi làm quan tâm đến độ tin cậy hơn nhiều so với giá vé.",
+            skipIndices: [0],
+            vocab: [
+              { word: "commuters", meaning: "người di chuyển đi làm/đi học hàng ngày" },
+              { word: "reliability", meaning: "độ tin cậy / sự đúng giờ" }
+            ]
+          },
+          {
+            text: "That is an intriguing observation, although your current sample size might be too narrow to generalize.",
+            translation: "Đó là một nhận xét thú vị, mặc dù cỡ mẫu hiện tại của em có thể quá hẹp để khái quát hóa.",
+            skipIndices: [],
+            vocab: [
+              { word: "intriguing observation", meaning: "nhận xét đầy thú vị" },
+              { word: "sample size", meaning: "cỡ mẫu nghiên cứu" },
+              { word: "generalize", meaning: "khái quát hóa" }
+            ]
+          },
+          {
+            text: "Should we distribute online questionnaires across different age groups to minimize selection bias?",
+            translation: "Chúng ta có nên phát bảng câu hỏi trực tuyến cho nhiều nhóm tuổi khác nhau để giảm thiểu sai lệch chọn mẫu không?",
+            skipIndices: [],
+            vocab: [
+              { word: "questionnaires", meaning: "bảng câu hỏi khảo sát" },
+              { word: "selection bias", meaning: "thiên lệch chọn mẫu" }
+            ]
+          },
+          {
+            text: "Exactly, and combining statistical figures with follow-up interviews will make your argument much more persuasive.",
+            translation: "Chính xác, và việc kết hợp số liệu thống kê với phỏng vấn chuyên sâu sẽ khiến lập luận của em thuyết phục hơn nhiều.",
+            skipIndices: [],
+            vocab: [
+              { word: "statistical figures", meaning: "số liệu thống kê" },
+              { word: "follow-up interviews", meaning: "phỏng vấn bổ sung / chuyên sâu" }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'ielts-p4-sleep',
+        title: 'The Science of Sleep and Memory Consolidation',
+        part: 'Part 4',
+        band: 'Band 7.5–8.5',
+        description: 'Bài giảng đại học về giấc ngủ, nhịp sinh học và quá trình củng cố trí nhớ dài hạn.',
+        sentences: [
+          {
+            text: "Neuroscientists have long established that adequate sleep plays an indispensable role in memory consolidation.",
+            translation: "Các nhà khoa học thần kinh từ lâu đã khẳng định rằng giấc ngủ đầy đủ đóng vai trò không thể thiếu trong việc củng cố trí nhớ.",
+            skipIndices: [],
+            vocab: [
+              { word: "indispensable role", meaning: "vai trò không thể thiếu" },
+              { word: "memory consolidation", meaning: "quá trình củng cố trí nhớ" }
+            ]
+          },
+          {
+            text: "During deep slow-wave sleep, the brain systematically transfers fragile short-term memories into permanent storage.",
+            translation: "Trong giai đoạn ngủ sâu sóng chậm, não bộ chuyển đổi có hệ thống các ký ức ngắn hạn mong manh vào kho lưu trữ lâu dài.",
+            skipIndices: [],
+            vocab: [
+              { word: "systematically", meaning: "một cách có hệ thống" },
+              { word: "fragile", meaning: "mong manh, dễ bị mất" }
+            ]
+          },
+          {
+            text: "Conversely, chronic sleep deprivation impairs concentration, slows reaction times, and weakens emotional regulation.",
+            translation: "Ngược lại, tình trạng thiếu ngủ mãn tính làm suy giảm sự tập trung, chậm thời gian phản ứng và suy yếu khả năng điều tiết cảm xúc.",
+            skipIndices: [],
+            vocab: [
+              { word: "chronic sleep deprivation", meaning: "thiếu ngủ mãn tính" },
+              { word: "impairs", meaning: "làm suy giảm" },
+              { word: "emotional regulation", meaning: "điều tiết cảm xúc" }
+            ]
+          },
+          {
+            text: "Exposure to artificial blue light late in the evening suppresses melatonin production and disrupts circadian rhythms.",
+            translation: "Tiếp xúc với ánh sáng xanh nhân tạo vào tối muộn làm ức chế sản sinh melatonin và phá vỡ nhịp sinh học.",
+            skipIndices: [],
+            vocab: [
+              { word: "suppresses", meaning: "ức chế, kìm hãm" },
+              { word: "circadian rhythms", meaning: "nhịp sinh học ngày đêm" }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // ===================== CONSTANTS & STATE =====================
+    const MIN_LISTENS_FOR_HINT = 10;
+    const FILLER_WORDS = new Set([
+      'uhm', 'um', 'uh', 'oh', 'ah', 'er', 'erm', 'hmm', 'mm', 'mhm',
+      'well', 'okay', 'ok', 'yeah', 'yep', 'nah', 'huh', 'wow', 'oops', 'aha'
+    ]);
+
+    const STORAGE_KEYS = {
+      customLessons: 'idp_custom_lessons_v2',
+      progress: 'idp_progress_v2',
+      listens: 'idp_listens_v2',
+      settings: 'idp_settings_v2',
+      streak: 'idp_streak_v2'
+    };
+
+    let customLessons = JSON.parse(localStorage.getItem(STORAGE_KEYS.customLessons) || '[]');
+    let progressMap = JSON.parse(localStorage.getItem(STORAGE_KEYS.progress) || '{}');
+    let listenMap = JSON.parse(localStorage.getItem(STORAGE_KEYS.listens) || '{}');
+    let settings = JSON.parse(localStorage.getItem(STORAGE_KEYS.settings) || '{"accent":"en-GB","rate":"1","theme":"light"}');
+    let streakData = JSON.parse(localStorage.getItem(STORAGE_KEYS.streak) || '{"count":0,"lastDate":""}');
+
+    let currentFilter = 'ALL';
+    let currentLesson = null;
+    let currentSentenceIdx = 0;
+    let isSpeaking = false;
+    let manualCancel = false;
+    let voices = [];
+    let currentSentenceSolved = false;
+    let lastCheckedTokens = null;
+
+    // Import modal draft state
+    let importDraftSentences = []; // [{ text, words: [raw...], skipSet: Set<int> }]
+
+    // ===================== HELPERS =====================
+    function getAllLessons() {
+      return [...customLessons, ...BUILTIN_LESSONS];
+    }
+
+    function normalizeWord(w) {
+      return (w || '')
+        .toLowerCase()
+        .replace(/[’‘`]/g, "'")
+        .replace(/^[^a-z0-9']+|[^a-z0-9']+$/g, '');
+    }
+
+    function tokenizeSentence(text) {
+      return text.trim().split(/\s+/).filter(Boolean);
+    }
+
+    function getListenKey(lessonId, idx) {
+      return `${lessonId}__${idx}`;
+    }
+
+    function getListenCount(lessonId, idx) {
+      return listenMap[getListenKey(lessonId, idx)] || 0;
+    }
+
+    function incrementListenCount(lessonId, idx) {
+      const key = getListenKey(lessonId, idx);
+      const prev = listenMap[key] || 0;
+      const next = prev + 1;
+      listenMap[key] = next;
+      localStorage.setItem(STORAGE_KEYS.listens, JSON.stringify(listenMap));
+      updateListenGateUI();
+      if (prev < MIN_LISTENS_FOR_HINT && next >= MIN_LISTENS_FOR_HINT) {
+        showToast('🔓 Đã đủ 10 lần nghe! Gợi ý từ & Đáp án đã được mở khóa.', 'success');
+      }
+    }
+
+    function showToast(msg, type = '') {
+      const container = document.getElementById('toastContainer');
+      const div = document.createElement('div');
+      div.className = `toast ${type}`;
+      div.textContent = msg;
+      container.appendChild(div);
+      setTimeout(() => {
+        div.style.opacity = '0';
+        div.style.transition = 'opacity 0.25s';
+        setTimeout(() => div.remove(), 260);
+      }, 2800);
+    }
+
+    function updateStreak() {
+      const today = new Date().toISOString().slice(0, 10);
+      if (streakData.lastDate === today) {
+        renderStreak();
+        return;
+      }
+      const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+      if (streakData.lastDate === yesterday) {
+        streakData.count += 1;
+      } else {
+        streakData.count = 1;
+      }
+      streakData.lastDate = today;
+      localStorage.setItem(STORAGE_KEYS.streak, JSON.stringify(streakData));
+      renderStreak();
+    }
+
+    function renderStreak() {
+      document.getElementById('streakDisplay').textContent = `🔥 ${streakData.count} ngày liên tiếp`;
+    }
+
+    // ===================== THEME & SETTINGS =====================
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', settings.theme || 'light');
+      document.getElementById('themeBtn').textContent = settings.theme === 'dark' ? '☀️' : '🌙';
+    }
+
+    function toggleTheme() {
+      settings.theme = settings.theme === 'dark' ? 'light' : 'dark';
+      localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(settings));
+      applyTheme();
+    }
+
+    function saveSettings() {
+      settings.accent = document.getElementById('accentSelect').value;
+      settings.rate = document.getElementById('rateSelect').value;
+      localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(settings));
+    }
+
+    // ===================== SPEECH SYNTHESIS =====================
+    function loadVoices() {
+      voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+    }
+    if ('speechSynthesis' in window) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function pickVoice(langCode) {
+      if (!voices.length) loadVoices();
+      const exact = voices.find(v => v.lang.toLowerCase() === langCode.toLowerCase());
+      if (exact) return exact;
+      const prefix = langCode.split('-')[0].toLowerCase();
+      const loose = voices.find(v => v.lang.toLowerCase().startsWith(prefix));
+      return loose || null;
+    }
+
+    function stopSpeech() {
+      if (!('speechSynthesis' in window)) return;
+      manualCancel = true;
+      window.speechSynthesis.cancel();
+      isSpeaking = false;
+      updatePlayButtons(false);
+    }
+
+    function updatePlayButtons(playing) {
+      const playBtn = document.getElementById('playBtn');
+      const slowBtn = document.getElementById('slowBtn');
+      if (!playBtn) return;
+      if (playing) {
+        playBtn.classList.add('playing');
+        playBtn.textContent = '⏹ Đang phát...';
+        slowBtn.disabled = true;
+      } else {
+        playBtn.classList.remove('playing');
+        playBtn.textContent = '▶ Nghe câu (Ctrl)';
+        slowBtn.disabled = false;
+      }
+    }
+
+    function togglePlay(isSlow) {
+      if (isSpeaking) {
+        stopSpeech();
+        return;
+      }
+      speakFullSentence(isSlow, true);
+    }
+
+    function speakFullSentence(isSlow = false, countThisListen = true) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Trình duyệt của bạn không hỗ trợ phát âm thanh (Web Speech API).', 'warning');
+        return;
+      }
+      if (!currentLesson) return;
+      const sentenceObj = currentLesson.sentences[currentSentenceIdx];
+      if (!sentenceObj) return;
+
+      manualCancel = true;
+      window.speechSynthesis.cancel();
+
+      setTimeout(() => {
+        manualCancel = false;
+        const utter = new SpeechSynthesisUtterance(sentenceObj.text);
+        const accent = document.getElementById('accentSelect').value || 'en-GB';
+        const baseRate = parseFloat(document.getElementById('rateSelect').value || '1');
+        utter.lang = accent;
+        utter.rate = isSlow ? 0.75 : baseRate;
+        const v = pickVoice(accent);
+        if (v) utter.voice = v;
+
+        const lessonIdSnap = currentLesson.id;
+        const idxSnap = currentSentenceIdx;
+
+        utter.onstart = () => {
+          isSpeaking = true;
+          updatePlayButtons(true);
+        };
+        utter.onend = () => {
+          isSpeaking = false;
+          updatePlayButtons(false);
+          if (!manualCancel && countThisListen && currentLesson && currentLesson.id === lessonIdSnap && currentSentenceIdx === idxSnap) {
+            incrementListenCount(lessonIdSnap, idxSnap);
+          }
+        };
+        utter.onerror = () => {
+          isSpeaking = false;
+          updatePlayButtons(false);
+        };
+
+        window.speechSynthesis.speak(utter);
+      }, 40);
+    }
+
+    function speakSingleWord(wordText) {
+      if (!('speechSynthesis' in window)) return;
+      const clean = wordText.replace(/^[^a-zA-Z0-9']+|[^a-zA-Z0-9']+$/g, '');
+      if (!clean) return;
+      manualCancel = true;
+      window.speechSynthesis.cancel();
+      isSpeaking = false;
+      updatePlayButtons(false);
+
+      const utter = new SpeechSynthesisUtterance(clean);
+      const accent = document.getElementById('accentSelect').value || 'en-GB';
+      utter.lang = accent;
+      utter.rate = 0.9;
+      const v = pickVoice(accent);
+      if (v) utter.voice = v;
+      window.speechSynthesis.speak(utter);
+    }
+
+    // ===================== LIBRARY VIEW =====================
+    function setFilter(part) {
+      currentFilter = part;
+      document.querySelectorAll('.filter-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.part === part);
+      });
+      renderLibrary();
+    }
+
+    function getLessonCompletion(lesson) {
+      const doneArr = progressMap[lesson.id] || [];
+      const total = lesson.sentences.length;
+      const doneCount = doneArr.filter(i => i < total).length;
+      const pct = total ? Math.round((doneCount / total) * 100) : 0;
+      return { doneCount, total, pct };
+    }
+
+    function renderLibrary() {
+      const grid = document.getElementById('lessonGrid');
+      const all = getAllLessons();
+      const filtered = all.filter(l => {
+        if (currentFilter === 'ALL') return true;
+        if (currentFilter === 'Custom') return !!l.isCustom;
+        return l.part === currentFilter;
+      });
+
+      let totalDone = 0, totalSentences = 0;
+      all.forEach(l => {
+        const c = getLessonCompletion(l);
+        totalDone += c.doneCount;
+        totalSentences += c.total;
+      });
+      document.getElementById('overallStats').textContent = `Đã hoàn thành ${totalDone}/${totalSentences} câu`;
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="card" style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:36px;">
+          Chưa có bài nghe nào trong mục này. Bấm <b>➕ Import Script</b> để tự tạo bài ngay!
+        </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(lesson => {
+        const { doneCount, total, pct } = getLessonCompletion(lesson);
+        const skipCount = lesson.sentences.reduce((acc, s) => acc + (s.skipIndices ? s.skipIndices.length : 0), 0);
+        return `
+          <div class="lesson-card">
+            <div class="lesson-badges">
+              <span class="badge badge-part">${lesson.part}</span>
+              <span class="badge badge-band">${lesson.band}</span>
+              ${lesson.isCustom ? '<span class="badge badge-custom">Tự tạo</span>' : ''}
+              ${skipCount > 0 ? `<span class="badge" style="background:var(--purple-soft); color:var(--purple);">${skipCount} từ hiện sẵn</span>` : ''}
+            </div>
+            <h3>${escapeHtml(lesson.title)}</h3>
+            <div class="lesson-meta">${escapeHtml(lesson.description || `${total} câu luyện nghe chép chính tả.`)}</div>
+            <div class="progress-wrap">
+              <div class="progress-top">
+                <span>Tiến độ: ${doneCount}/${total} câu</span>
+                <span>${pct}%</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width:${pct}%"></div>
+              </div>
+            </div>
+            <div class="card-actions">
+              <button class="btn btn-primary" onclick="openLesson('${lesson.id}')">${doneCount > 0 && pct < 100 ? '▶ Tiếp tục luyện' : pct === 100 ? '↺ Luyện lại' : '🎧 Bắt đầu nghe'}</button>
+              ${lesson.isCustom ? `<button class="btn btn-danger-soft btn-icon" onclick="deleteCustomLesson('${lesson.id}')" title="Xóa bài tự tạo">🗑</button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function escapeHtml(str) {
+      return (str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    function showLibrary() {
+      stopSpeech();
+      document.getElementById('practiceView').classList.add('hidden');
+      document.getElementById('libraryView').classList.remove('hidden');
+      renderLibrary();
+    }
+
+    function deleteCustomLesson(id) {
+      if (!confirm('Bạn có chắc muốn xóa bài nghe tự tạo này?')) return;
+      customLessons = customLessons.filter(l => l.id !== id);
+      localStorage.setItem(STORAGE_KEYS.customLessons, JSON.stringify(customLessons));
+      delete progressMap[id];
+      localStorage.setItem(STORAGE_KEYS.progress, JSON.stringify(progressMap));
+      renderLibrary();
+      showToast('Đã xóa bài nghe.');
+    }
+
+    // ===================== PRACTICE VIEW =====================
+    function openLesson(id) {
+      const lesson = getAllLessons().find(l => l.id === id);
+      if (!lesson) return;
+      currentLesson = lesson;
+      const doneArr = progressMap[lesson.id] || [];
+      const firstUndone = lesson.sentences.findIndex((_, i) => !doneArr.includes(i));
+      currentSentenceIdx = firstUndone >= 0 ? firstUndone : 0;
+
+      document.getElementById('libraryView').classList.add('hidden');
+      document.getElementById('practiceView').classList.remove('hidden');
+      document.getElementById('practiceTitle').textContent = lesson.title;
+      document.getElementById('practicePart').textContent = lesson.part;
+      document.getElementById('practiceBand').textContent = lesson.band;
+
+      renderSentence();
+    }
+
+    function resetCurrentLesson() {
+      if (!currentLesson) return;
+      if (!confirm('Làm lại toàn bộ bài này? (Tiến độ câu đã hoàn thành của bài sẽ được đặt lại về 0)')) return;
+      progressMap[currentLesson.id] = [];
+      localStorage.setItem(STORAGE_KEYS.progress, JSON.stringify(progressMap));
+      currentLesson.sentences.forEach((_, idx) => {
+        delete listenMap[getListenKey(currentLesson.id, idx)];
+      });
+      localStorage.setItem(STORAGE_KEYS.listens, JSON.stringify(listenMap));
+      currentSentenceIdx = 0;
+      renderSentence();
+      showToast('Đã đặt lại bài nghe.');
+    }
+
+    function goSentence(delta) {
+      if (!currentLesson) return;
+      const target = currentSentenceIdx + delta;
+      if (target < 0 || target >= currentLesson.sentences.length) return;
+      stopSpeech();
+      currentSentenceIdx = target;
+      renderSentence();
+    }
+
+    function jumpToSentence(idx) {
+      if (!currentLesson) return;
+      stopSpeech();
+      currentSentenceIdx = idx;
+      renderSentence();
+    }
+
+    function renderSentence() {
+      const total = currentLesson.sentences.length;
+      const sObj = currentLesson.sentences[currentSentenceIdx];
+      const doneArr = progressMap[currentLesson.id] || [];
+      currentSentenceSolved = doneArr.includes(currentSentenceIdx);
+      lastCheckedTokens = null;
+
+      document.getElementById('sentenceCounter').textContent = `Câu ${currentSentenceIdx + 1} / ${total}`;
+      document.getElementById('prevBtn').disabled = currentSentenceIdx === 0;
+      document.getElementById('nextBtn').disabled = currentSentenceIdx === total - 1;
+
+      // Render dots
+      const dotsEl = document.getElementById('sentenceDots');
+      dotsEl.innerHTML = currentLesson.sentences.map((_, i) => {
+        const isDone = doneArr.includes(i);
+        const isActive = i === currentSentenceIdx;
+        return `<button class="s-dot ${isDone ? 'done' : ''} ${isActive ? 'active' : ''}" onclick="jumpToSentence(${i})">${i + 1}</button>`;
+      }).join('');
+
+      // Reset input & feedback
+      const input = document.getElementById('dictationInput');
+      input.value = '';
+      input.classList.remove('correct-all');
+      document.getElementById('feedbackBox').classList.add('hidden');
+      document.getElementById('nextSentenceMainBtn').classList.add('hidden');
+
+      if (currentSentenceSolved) {
+        renderAnswerPanel(sObj);
+      } else {
+        document.getElementById('answerPanel').classList.add('hidden');
+      }
+
+      renderSkipBar(sObj);
+      updateListenGateUI();
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function renderSkipBar(sObj) {
+      const skipBar = document.getElementById('skipBar');
+      const skipSet = new Set(sObj.skipIndices || []);
+      if (skipSet.size === 0) {
+        skipBar.classList.add('hidden');
+        return;
+      }
+      skipBar.classList.remove('hidden');
+      const words = tokenizeSentence(sObj.text);
+      const structureEl = document.getElementById('skipStructure');
+      structureEl.innerHTML = words.map((w, i) => {
+        if (skipSet.has(i)) {
+          return `<span class="skip-pill">${escapeHtml(w)}</span>`;
+        }
+        return `<span class="blank-slot">___</span>`;
+      }).join('');
+    }
+
+    function isHintUnlocked() {
+      if (!currentLesson) return false;
+      return currentSentenceSolved || getListenCount(currentLesson.id, currentSentenceIdx) >= MIN_LISTENS_FOR_HINT;
+    }
+
+    function updateListenGateUI() {
+      if (!currentLesson) return;
+      const count = getListenCount(currentLesson.id, currentSentenceIdx);
+      const unlocked = isHintUnlocked();
+      const gate = document.getElementById('listenGate');
+      const countText = document.getElementById('listenCountText');
+      const subText = document.getElementById('listenSubText');
+      const fill = document.getElementById('listenProgressFill');
+      const hintBtn = document.getElementById('hintBtn');
+      const revealBtn = document.getElementById('revealBtn');
+
+      const pct = Math.min(100, Math.round((count / MIN_LISTENS_FOR_HINT) * 100));
+      fill.style.width = `${unlocked ? 100 : pct}%`;
+
+      if (unlocked) {
+        gate.classList.add('unlocked');
+        countText.textContent = `🔓 Đã nghe: ${count} / ${MIN_LISTENS_FOR_HINT} lần — Đã mở khóa gợi ý`;
+        subText.textContent = 'Bạn đã có thể dùng Gợi ý từ (Tab), Hiện đáp án và xem gợi ý chữ cái.';
+        hintBtn.disabled = false;
+        revealBtn.disabled = false;
+        hintBtn.textContent = '💡 Gợi ý từ (Tab)';
+        revealBtn.textContent = '👁 Hiện đáp án';
+      } else {
+        gate.classList.remove('unlocked');
+        const remain = MIN_LISTENS_FOR_HINT - count;
+        countText.textContent = `🔒 Đã nghe: ${count} / ${MIN_LISTENS_FOR_HINT} lần`;
+        subText.textContent = `Nghe hết câu thêm ${remain} lần nữa để mở khóa Gợi ý từ & Đáp án.`;
+        hintBtn.disabled = true;
+        revealBtn.disabled = true;
+        hintBtn.textContent = `🔒 Gợi ý (${count}/${MIN_LISTENS_FOR_HINT})`;
+        revealBtn.textContent = `🔒 Đáp án (${count}/${MIN_LISTENS_FOR_HINT})`;
+      }
+
+      // If feedback is visible and user just unlocked hints, refresh feedback display
+      if (lastCheckedTokens && !document.getElementById('feedbackBox').classList.contains('hidden')) {
+        renderFeedbackTokens(lastCheckedTokens);
+      }
+    }
+
+    // ===================== SMART ALIGNMENT (DP WITH SKIP WORDS) =====================
+    function alignDictation(sentenceText, skipIndicesArr, userInput) {
+      const rawTokens = tokenizeSentence(sentenceText);
+      const skipSet = new Set(skipIndicesArr || []);
+      const target = rawTokens.map((raw, idx) => ({
+        idx,
+        raw,
+        clean: normalizeWord(raw),
+        isSkip: skipSet.has(idx)
+      }));
+
+      const userRaw = tokenizeSentence(userInput);
+      const user = userRaw.map(raw => ({ raw, clean: normalizeWord(raw) })).filter(u => u.clean.length > 0);
+
+      const m = target.length;
+      const n = user.length;
+
+      // dp[i][j] = min cost to align target[0..i-1] with user[0..j-1]
+      const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(Infinity));
+      const bt = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(null));
+      dp[0][0] = 0;
+
+      for (let i = 1; i <= m; i++) {
+        const delCost = target[i - 1].isSkip ? 0 : 1;
+        dp[i][0] = dp[i - 1][0] + delCost;
+        bt[i][0] = 'del';
+      }
+      for (let j = 1; j <= n; j++) {
+        dp[0][j] = dp[0][j - 1] + 1;
+        bt[0][j] = 'ins';
+      }
+
+      for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+          const t = target[i - 1];
+          const u = user[j - 1];
+          const isMatch = t.clean === u.clean;
+
+          // Match or Substitute
+          let bestCost = dp[i - 1][j - 1] + (isMatch ? 0 : (t.isSkip ? 1.5 : 1));
+          let bestOp = isMatch ? 'match' : 'sub';
+
+          // Delete target token (missing required word, or omitted skip word at 0 cost)
+          const delCost = dp[i - 1][j] + (t.isSkip ? 0 : 1);
+          if (delCost < bestCost) {
+            bestCost = delCost;
+            bestOp = 'del';
+          }
+
+          // Insert extra user word
+          const insCost = dp[i][j - 1] + 1;
+          if (insCost < bestCost) {
+            bestCost = insCost;
+            bestOp = 'ins';
+          }
+
+          dp[i][j] = bestCost;
+          bt[i][j] = bestOp;
+        }
+      }
+
+      // Backtrack
+      const aligned = [];
+      let i = m, j = n;
+      while (i > 0 || j > 0) {
+        const op = bt[i][j];
+        if (op === 'match') {
+          aligned.push({
+            type: target[i - 1].isSkip ? 'skip_typed' : 'correct',
+            target: target[i - 1],
+            user: user[j - 1]
+          });
+          i--; j--;
+        } else if (op === 'sub') {
+          aligned.push({
+            type: 'wrong',
+            target: target[i - 1],
+            user: user[j - 1]
+          });
+          i--; j--;
+        } else if (op === 'del') {
+          aligned.push({
+            type: target[i - 1].isSkip ? 'skip_omitted' : 'missing',
+            target: target[i - 1],
+            user: null
+          });
+          i--;
+        } else {
+          aligned.push({
+            type: 'extra',
+            target: null,
+            user: user[j - 1]
+          });
+          j--;
+        }
+      }
+      aligned.reverse();
+
+      const requiredTotal = target.filter(t => !t.isSkip).length;
+      const requiredCorrect = aligned.filter(a => a.type === 'correct').length;
+      const hasErrors = aligned.some(a => a.type === 'wrong' || a.type === 'missing' || a.type === 'extra');
+      const allCorrect = !hasErrors && (requiredTotal === 0 || requiredCorrect === requiredTotal);
+
+      return { aligned, requiredTotal, requiredCorrect, allCorrect };
+    }
+
+    function maskWord(word, unlocked) {
+      const clean = word.replace(/[^a-zA-Z0-9']/g, '');
+      if (!unlocked) {
+        return '•'.repeat(Math.max(3, Math.min(clean.length, 6)));
+      }
+      if (clean.length <= 2) return clean[0] + '*';
+      return clean.slice(0, 2) + '*'.repeat(clean.length - 2);
+    }
+
+    function renderFeedbackTokens(result) {
+      const box = document.getElementById('feedbackBox');
+      const tokensEl = document.getElementById('wordTokens');
+      const summaryEl = document.getElementById('feedbackSummary');
+      const noteEl = document.getElementById('feedbackHintNote');
+      const unlocked = isHintUnlocked();
+
+      box.classList.remove('hidden');
+
+      const pct = result.requiredTotal > 0
+        ? Math.round((result.requiredCorrect / result.requiredTotal) * 100)
+        : 100;
+
+      if (result.allCorrect) {
+        summaryEl.innerHTML = `<span style="color:var(--success);">🎉 Chính xác 100%! (${result.requiredCorrect}/${result.requiredTotal} từ cần nghe)</span>`;
+        noteEl.textContent = 'Nhấn Enter để sang câu tiếp theo.';
+      } else {
+        summaryEl.innerHTML = `<span>📊 Đúng ${result.requiredCorrect}/${result.requiredTotal} từ cần nghe (${pct}%)</span>`;
+        noteEl.textContent = unlocked
+          ? 'Đã mở khóa gợi ý chữ cái cho các từ sai/thiếu.'
+          : `Đang ẩn gợi ý chữ cái (nghe thêm ${Math.max(0, MIN_LISTENS_FOR_HINT - getListenCount(currentLesson.id, currentSentenceIdx))} lần để mở).`;
+      }
+
+      tokensEl.innerHTML = result.aligned.map(item => {
+        if (item.type === 'correct') {
+          return `<span class="tok tok-correct">${escapeHtml(item.target.raw)}</span>`;
+        }
+        if (item.type === 'skip_omitted' || item.type === 'skip_typed') {
+          return `<span class="tok tok-skip" title="Từ hiện sẵn (không tính lỗi)">${escapeHtml(item.target.raw)}</span>`;
+        }
+        if (item.type === 'wrong') {
+          return `<span class="tok tok-wrong"><del>${escapeHtml(item.user.raw)}</del><span class="tok-hint-mask">${escapeHtml(maskWord(item.target.raw, unlocked))}</span></span>`;
+        }
+        if (item.type === 'missing') {
+          return `<span class="tok tok-missing">${escapeHtml(maskWord(item.target.raw, unlocked))}</span>`;
+        }
+        if (item.type === 'extra') {
+          return `<span class="tok tok-extra" title="Từ thừa">${escapeHtml(item.user.raw)}</span>`;
+        }
+        return '';
+      }).join('');
+    }
+
+    function checkAnswer() {
+      if (!currentLesson) return;
+      const input = document.getElementById('dictationInput');
+      const sObj = currentLesson.sentences[currentSentenceIdx];
+
+      if (currentSentenceSolved && input.classList.contains('correct-all') && currentSentenceIdx < currentLesson.sentences.length - 1) {
+        goSentence(1);
+        return;
+      }
+
+      const result = alignDictation(sObj.text, sObj.skipIndices, input.value);
+      lastCheckedTokens = result;
+      renderFeedbackTokens(result);
+
+      if (result.allCorrect) {
+        markSentenceDone();
+        input.classList.add('correct-all');
+        renderAnswerPanel(sObj);
+        if (currentSentenceIdx < currentLesson.sentences.length - 1) {
+          document.getElementById('nextSentenceMainBtn').classList.remove('hidden');
+        } else {
+          showToast('🏆 Chúc mừng! Bạn đã hoàn thành toàn bộ bài nghe này!', 'success');
+        }
+      } else {
+        input.classList.remove('correct-all');
+      }
+    }
+
+    function markSentenceDone() {
+      currentSentenceSolved = true;
+      const doneArr = progressMap[currentLesson.id] || [];
+      if (!doneArr.includes(currentSentenceIdx)) {
+        doneArr.push(currentSentenceIdx);
+        progressMap[currentLesson.id] = doneArr;
+        localStorage.setItem(STORAGE_KEYS.progress, JSON.stringify(progressMap));
+      }
+      updateStreak();
+      // Update dot color
+      const dots = document.querySelectorAll('.s-dot');
+      if (dots[currentSentenceIdx]) dots[currentSentenceIdx].classList.add('done');
+      updateListenGateUI();
+    }
+
+    function giveHint() {
+      if (!currentLesson) return;
+      if (!isHintUnlocked()) {
+        const remain = MIN_LISTENS_FOR_HINT - getListenCount(currentLesson.id, currentSentenceIdx);
+        showToast(`🔒 Cần nghe thêm ${remain} lần nữa để mở khóa gợi ý từ!`, 'warning');
+        return;
+      }
+      const sObj = currentLesson.sentences[currentSentenceIdx];
+      const input = document.getElementById('dictationInput');
+      const result = alignDictation(sObj.text, sObj.skipIndices, input.value);
+
+      // Build corrected prefix up to and including the first wrong/missing required word
+      const rebuilt = [];
+      let revealedOne = false;
+      for (const item of result.aligned) {
+        if (item.type === 'correct') {
+          rebuilt.push(item.target.raw);
+        } else if (item.type === 'skip_typed') {
+          rebuilt.push(item.target.raw);
+        } else if (item.type === 'skip_omitted') {
+          // keep omitted
+        } else if ((item.type === 'wrong' || item.type === 'missing') && !revealedOne) {
+          rebuilt.push(item.target.raw);
+          revealedOne = true;
+          break;
+        }
+      }
+
+      if (!revealedOne) {
+        showToast('Bạn đã gõ đúng hết các từ cần nghe rồi! Bấm Enter để kiểm tra.', 'success');
+        return;
+      }
+
+      input.value = rebuilt.join(' ') + ' ';
+      input.focus();
+      const updated = alignDictation(sObj.text, sObj.skipIndices, input.value);
+      lastCheckedTokens = updated;
+      renderFeedbackTokens(updated);
+    }
+
+    function revealAnswer() {
+      if (!currentLesson) return;
+      if (!isHintUnlocked()) {
+        const remain = MIN_LISTENS_FOR_HINT - getListenCount(currentLesson.id, currentSentenceIdx);
+        showToast(`🔒 Cần nghe thêm ${remain} lần nữa để xem đáp án!`, 'warning');
+        return;
+      }
+      const sObj = currentLesson.sentences[currentSentenceIdx];
+      renderAnswerPanel(sObj);
+      showToast('Đã hiển thị đáp án chuẩn.');
+    }
+
+    function renderAnswerPanel(sObj) {
+      const panel = document.getElementById('answerPanel');
+      panel.classList.remove('hidden');
+
+      const skipSet = new Set(sObj.skipIndices || []);
+      const words = tokenizeSentence(sObj.text);
+      document.getElementById('clickableSentence').innerHTML = words.map((w, idx) =>
+        `<span class="speak-word ${skipSet.has(idx) ? 'is-skip-ans' : ''}" data-word="${escapeHtml(w)}" onclick="speakSingleWord(this.dataset.word)" title="Bấm để nghe phát âm từ này">${escapeHtml(w)}</span>`
+      ).join('');
+
+      const transEl = document.getElementById('translationBox');
+      if (sObj.translation) {
+        transEl.classList.remove('hidden');
+        transEl.innerHTML = `<b>🇻🇳 Dịch nghĩa:</b> ${escapeHtml(sObj.translation)}`;
+      } else {
+        transEl.classList.add('hidden');
+      }
+
+      const vocabEl = document.getElementById('vocabList');
+      if (sObj.vocab && sObj.vocab.length) {
+        vocabEl.innerHTML = sObj.vocab.map(v => `
+          <div class="vocab-item" data-word="${escapeHtml(v.word)}" onclick="speakSingleWord(this.dataset.word)">
+            <span class="vocab-word">🔊 ${escapeHtml(v.word)}</span>
+            <span class="vocab-meaning">${escapeHtml(v.meaning)}</span>
+          </div>
+        `).join('');
+      } else {
+        vocabEl.innerHTML = '';
+      }
+    }
+
+    // ===================== KEYBOARD SHORTCUTS =====================
+    document.addEventListener('keydown', e => {
+      if (document.getElementById('importModal').classList.contains('open')) return;
+      if (document.getElementById('practiceView').classList.contains('hidden')) return;
+
+      // Ctrl alone -> replay audio
+      if (e.key === 'Control' && !e.repeat) {
+        e.preventDefault();
+        speakFullSentence(false, true);
+        return;
+      }
+
+      const input = document.getElementById('dictationInput');
+      if (document.activeElement === input) {
+        if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          checkAnswer();
+        } else if (e.key === 'Tab') {
+          e.preventDefault();
+          giveHint();
+        }
+      }
+    });
+
+    // ===================== IMPORT SCRIPT & SKIP-WORD PICKER =====================
+    function openImportModal() {
+      stopSpeech();
+      document.getElementById('importModal').classList.add('open');
+      document.getElementById('impTitle').focus();
+    }
+
+    function closeImportModal() {
+      document.getElementById('importModal').classList.remove('open');
+    }
+
+    function splitIntoSentences(rawText) {
+      const cleaned = rawText.replace(/\r\n/g, '\n').trim();
+      if (!cleaned) return [];
+      const lines = cleaned.split(/\n+/).map(l => l.trim()).filter(Boolean);
+      const sentences = [];
+      lines.forEach(line => {
+        const parts = line.match(/[^.!?]+[.!?]+(?:\s|$)|[^.!?]+$/g);
+        if (parts) {
+          parts.forEach(p => {
+            const trimmed = p.trim();
+            if (trimmed) sentences.push(trimmed);
+          });
+        }
+      });
+      return sentences;
+    }
+
+    function parseImportScript() {
+      const raw = document.getElementById('impScript').value.trim();
+      if (!raw) {
+        showToast('Vui lòng dán đoạn transcript trước khi tách câu.', 'warning');
+        return;
+      }
+      const list = splitIntoSentences(raw);
+      if (!list.length) {
+        showToast('Không tách được câu hợp lệ nào.', 'warning');
+        return;
+      }
+      importDraftSentences = list.map(text => ({
+        text,
+        words: tokenizeSentence(text),
+        skipSet: new Set()
+      }));
+
+      document.getElementById('pickerSection').classList.remove('hidden');
+      document.getElementById('saveImportBtn').disabled = false;
+      renderImportPicker();
+      showToast(`Đã tách thành ${list.length} câu. Hãy chọn các từ muốn hiện sẵn!`, 'success');
+    }
+
+    function renderImportPicker() {
+      const container = document.getElementById('sentencePickerList');
+      let totalWords = 0, totalSkipped = 0;
+      importDraftSentences.forEach(s => {
+        totalWords += s.words.length;
+        totalSkipped += s.skipSet.size;
+      });
+      document.getElementById('pickerStats').textContent =
+        `Tổng cộng ${importDraftSentences.length} câu · ${totalWords} từ · Đang chọn hiện sẵn: ${totalSkipped} từ`;
+
+      container.innerHTML = importDraftSentences.map((s, sIdx) => `
+        <div class="sp-row">
+          <div class="sp-label">Câu ${sIdx + 1}</div>
+          <div class="sp-words">
+            ${s.words.map((w, wIdx) => `
+              <span class="word-chip ${s.skipSet.has(wIdx) ? 'selected' : ''}" onclick="toggleDraftSkip(${sIdx}, ${wIdx})">${escapeHtml(w)}</span>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleDraftSkip(sIdx, wIdx) {
+      const set = importDraftSentences[sIdx].skipSet;
+      if (set.has(wIdx)) set.delete(wIdx);
+      else set.add(wIdx);
+      renderImportPicker();
+    }
+
+    function autoSelectFillers() {
+      let count = 0;
+      importDraftSentences.forEach(s => {
+        s.words.forEach((w, idx) => {
+          if (FILLER_WORDS.has(normalizeWord(w))) {
+            s.skipSet.add(idx);
+            count++;
+          }
+        });
+      });
+      renderImportPicker();
+      showToast(`Đã chọn ${count} từ đệm (uhm, oh, well...).`);
+    }
+
+    function autoSelectProperNouns() {
+      let count = 0;
+      const ignoreFirstWords = new Set(['I', "I'm", "I've", "I'd", "I'll"]);
+      importDraftSentences.forEach(s => {
+        s.words.forEach((w, idx) => {
+          const stripped = w.replace(/^[^a-zA-Z]+|[^a-zA-Z']+$/g, '');
+          if (!stripped || ignoreFirstWords.has(stripped)) return;
+          // Capitalized word not at index 0, or ALL CAPS acronym >= 2 chars
+          const isMidCap = idx > 0 && /^[A-Z][a-z]+/.test(stripped);
+          const isAcronym = /^[A-Z]{2,}$/.test(stripped);
+          if (isMidCap || isAcronym) {
+            s.skipSet.add(idx);
+            count++;
+          }
+        });
+      });
+      renderImportPicker();
+      showToast(`Đã tự động chọn ${count} tên riêng / từ viết tắt.`);
+    }
+
+    function autoSelectNumbers() {
+      let count = 0;
+      importDraftSentences.forEach(s => {
+        s.words.forEach((w, idx) => {
+          if (/\d/.test(w)) {
+            s.skipSet.add(idx);
+            count++;
+          }
+        });
+      });
+      renderImportPicker();
+      showToast(`Đã chọn ${count} số / mã.`);
+    }
+
+    function clearAllSelectedSkip() {
+      importDraftSentences.forEach(s => s.skipSet.clear());
+      renderImportPicker();
+    }
+
+    function applyCustomSkipWords() {
+      const raw = document.getElementById('customSkipInput').value.trim();
+      if (!raw) return;
+      const targets = new Set(
+        raw.split(',').map(x => normalizeWord(x.trim())).filter(Boolean)
+      );
+      if (!targets.size) return;
+      let count = 0;
+      importDraftSentences.forEach(s => {
+        s.words.forEach((w, idx) => {
+          if (targets.has(normalizeWord(w))) {
+            s.skipSet.add(idx);
+            count++;
+          }
+        });
+      });
+      renderImportPicker();
+      showToast(`Đã chọn thêm ${count} vị trí khớp với danh sách của bạn.`, 'success');
+    }
+
+    function saveImportedLesson() {
+      const title = document.getElementById('impTitle').value.trim() || `Bài nghe tự tạo (${new Date().toLocaleDateString('vi-VN')})`;
+      const part = document.getElementById('impPart').value;
+      const band = document.getElementById('impBand').value.trim() || 'Custom';
+
+      if (!importDraftSentences.length) {
+        showToast('Hãy bấm "Tách câu & Chọn từ hiện sẵn" trước khi lưu.', 'warning');
+        return;
+      }
+
+      const newLesson = {
+        id: 'custom-' + Date.now(),
+        title,
+        part,
+        band,
+        isCustom: true,
+        description: `Bài nghe tự tạo gồm ${importDraftSentences.length} câu.`,
+        sentences: importDraftSentences.map(s => ({
+          text: s.text,
+          translation: '',
+          skipIndices: Array.from(s.skipSet).sort((a, b) => a - b),
+          vocab: []
+        }))
+      };
+
+      customLessons.unshift(newLesson);
+      localStorage.setItem(STORAGE_KEYS.customLessons, JSON.stringify(customLessons));
+
+      // Reset modal form
+      document.getElementById('impTitle').value = '';
+      document.getElementById('impScript').value = '';
+      document.getElementById('customSkipInput').value = '';
+      document.getElementById('pickerSection').classList.add('hidden');
+      document.getElementById('saveImportBtn').disabled = true;
+      importDraftSentences = [];
+
+      closeImportModal();
+      showToast('🎉 Đã lưu bài nghe mới vào thư viện!', 'success');
+      openLesson(newLesson.id);
+    }
+
+    // ===================== INIT =====================
+    (function init() {
+      applyTheme();
+      document.getElementById('accentSelect').value = settings.accent || 'en-GB';
+      document.getElementById('rateSelect').value = settings.rate || '1';
+      renderStreak();
+      renderLibrary();
+    })();
+  </script>
+</body>
+</html>
